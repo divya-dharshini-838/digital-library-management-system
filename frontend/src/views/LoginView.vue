@@ -148,7 +148,11 @@ async function submit() {
     notify.success(`Welcome back, ${user.name}`)
     router.push(route.query.redirect || '/')
   } catch (err) {
-    errorMsg.value = err?.response?.data?.message || 'Invalid credentials or account inactive'
+    const data = err?.response?.data
+    errorMsg.value =
+      (typeof data === 'object' && data?.message) ||
+      (typeof data === 'string' && data.trim()) ||
+      'Invalid credentials or account inactive'
   } finally {
     loading.value = false
   }
