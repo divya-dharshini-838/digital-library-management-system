@@ -1,0 +1,81 @@
+:root {
+  --lib-navy: #0f2342;
+  --lib-navy-soft: #1d3557;
+  --lib-gold: #c59b27;
+  --lib-gold-soft: #f3ead0;
+  --lib-cream: #fbf8f3;
+  --lib-parchment: #f4efe6;
+  --lib-border: #e6dfd3;
+  --lib-text: #1a2233;
+  --lib-muted: #5c677d;
+}
+
+body {
+  background-color: var(--lib-cream);
+  color: var(--lib-text);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif {
+  font-family: 'Newsreader', Georgia, serif !important;
+}
+
+.lib-card {
+  background: #ffffff;
+  border: 1px solid var(--lib-border) !important;
+  box-shadow: 0 1px 3px rgba(15, 35, 66, 0.04) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.lib-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(15, 35, 66, 0.08) !important;
+  border-color: #d7ccb8 !important;
+}
+
+.lib-page-header {
+  border-bottom: 1px solid var(--lib-border);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.lib-gold-rule {
+  height: 3px;
+  width: 44px;
+  background: var(--lib-gold);
+  border-radius: 2px;
+}
+
+.lib-table th {
+  font-size: 0.75rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lib-muted) !important;
+  font-weight: 600 !important;
+  background-color: var(--lib-cream) !important;
+}
+
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.fade-slide-enter-from,
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+@media print {
+  .v-navigation-drawer,
+  .v-app-bar,
+  .no-print {
+    display: none !important;
+  }
+  .v-main {
+    padding: 0 !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
